@@ -4,6 +4,7 @@ import express from 'express'
 import mysql from 'mysql2'
 import swaggerJsDoc from 'swagger-jsdoc'
 import swaggerUi from 'swagger-ui-express'
+import bd from './db.js'
 
 const port = 3000
 const app = express()
@@ -23,23 +24,7 @@ app.use((req, res, next) => {
   return next()
 })
 
-// ESTABLECER LOS PARAMETROS DE CONEXION A LA BD
-const bd = mysql.createConnection({
-  host: '127.0.0.1',
-  user: 'root',
-  password: 'NuevaClave123!',
-  database: 'GimnasioBD',
-})
 
-// ESTABLECER CONEXION A LA BD
-bd.connect((error) => {
-  if (error) {
-    console.log('Error al conectarse a la base de datos: ' + error.stack)
-    return
-  }
-
-  console.log('Conectado a MySQL')
-})
 
 /**
  * @swagger
